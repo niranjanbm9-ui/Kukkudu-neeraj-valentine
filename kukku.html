@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kukkdu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); opacity:1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity:0; }
+}
+
+.container {
+    text-align: center;
+    position: relative;
+}
+
+img {
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.question {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: white;
+    text-shadow: 2px 2px 8px black;
+}
+
+.buttons {
+    margin-top: 25px;
+    position: relative;
+}
+
+button {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    padding: 12px 35px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+#yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background-color: white;
+    color: #ff4d6d;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: white;
+    margin-top: 20px;
+    text-shadow: 2px 2px 6px black;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="Snapchat-1084182441.jpg" alt="kukkdudu"
+    <div class="question">Will you be my Valentine?</div>
+
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="message hidden" id="loveMessage">
+        Kukkdu ❤️<br>
+        You just made me the happiest person alive.
+    </div>
+</div>
+
+<script>
+
+// Auto play music (mobile safe)
+document.body.addEventListener("click", function() {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+let yesBtn = document.getElementById("yesBtn");
+let noBtn = document.getElementById("noBtn");
+let toggled = false;
+
+// Move No button randomly
+function moveNoButton() {
+    noBtn.style.left = Math.random() * 200 - 100 + "px";
+    noBtn.style.top = Math.random() * 100 + "px";
+}
+
+// Swap text + move
+noBtn.addEventListener("click", function() {
+    if (!toggled) {
+        yesBtn.innerText = "No";
+        noBtn.innerText = "Yes";
+    } else {
+        yesBtn.innerText = "Yes";
+        noBtn.innerText = "No";
+    }
+    toggled = !toggled;
+    moveNoButton();
+});
+
+// Confetti effect
+function confetti() {
+    for (let i = 0; i < 50; i++) {
+        let conf = document.createElement("div");
+        conf.innerHTML = "💖";
+        conf.style.position = "absolute";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.top = "-10px";
+        conf.style.fontSize = "20px";
+        conf.style.animation = "float 3s linear forwards";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+yesBtn.addEventListener("click", function() {
+    if (yesBtn.innerText === "Yes") {
+        document.getElementById("buttons").classList.add("hidden");
+        document.getElementById("loveMessage").classList.remove("hidden");
+        confetti();
+    }
+});
+</script>
+
+</body>
+</html>
